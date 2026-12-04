@@ -13,8 +13,8 @@ class Animal {
 
 class Herbivore extends Animal {
   // write your code here
-  constructor() {
-    super();
+  constructor(name) {
+    super(name);
     this.hidden = false;
   }
 
@@ -31,7 +31,7 @@ class Carnivore extends Animal {
         herbivore.health -= 50;
       }
 
-      Animal.alive = Animal.alive.filter((animal) => animal !== herbivore);
+      Animal.alive = Animal.alive.filter((animal) => animal.health > 0);
     }
   }
 }
