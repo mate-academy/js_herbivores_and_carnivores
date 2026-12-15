@@ -5,6 +5,7 @@ const BITE_DAMAGE = 50;
 
 class Animal {
   // write your code here
+  // Wrong branch name
   static alive = [];
 
   /**
