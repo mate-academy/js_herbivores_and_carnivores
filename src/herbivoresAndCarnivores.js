@@ -22,10 +22,6 @@ class Herbivore extends Animal {
 }
 
 class Carnivore extends Animal {
-  constructor(name, health) {
-    super(name, health);
-  }
-
   bite(herbivore) {
     if (herbivore instanceof Herbivore && herbivore.hidden !== true) {
       herbivore.health -= 50;
