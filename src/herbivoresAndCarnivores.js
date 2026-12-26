@@ -6,6 +6,7 @@ class Animal {
   constructor(name) {
     this.name = name;
     this.health = 100;
+    this.alive = true;
 
     Animal.alive.push(this);
   }
@@ -31,8 +32,10 @@ class Carnivore extends Animal {
     herbivore.health -= 50;
 
     if (herbivore.health <= 0) {
+      herbivore.alive = false;
+
       Animal.alive = Animal.alive.filter(
-        animal => animal.health > 0
+        animal => animal.alive
       );
     }
   }
