@@ -1,11 +1,11 @@
 'use strict';
 
 class Animal {
-  static Alive = [];
+  static alive = [];
   constructor(name, health = 100) {
     this.name = name;
     this.health = health;
-    Animal.Alive.push(this);
+    Animal.alive.push(this);
   }
 }
 
@@ -24,11 +24,11 @@ class Herbivore extends Animal {
 class Carnivore extends Animal {
   bite(animal) {
     if (animal instanceof Herbivore && !animal.hidden) {
-      animal.health -= 10;
+      animal.health -= 50;
     }
 
     if (animal.health <= 0) {
-      Animal.Alive = Animal.Alive.filter((a) => a !== animal);
+      Animal.alive = Animal.alive.filter((a) => a !== animal);
     }
   }
 }
